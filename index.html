@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry 🥺</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #fff0f5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 24px;
+    padding: 48px 36px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 8px 40px rgba(255,105,155,0.15);
+  }
+
+  .emoji {
+    font-size: 5rem;
+    display: block;
+    margin-bottom: 20px;
+    animation: bob 2s ease-in-out infinite;
+  }
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  h1 {
+    font-size: 1.9rem;
+    font-weight: 900;
+    color: #ff6b9d;
+    margin-bottom: 16px;
+  }
+
+  p {
+    font-size: 1rem;
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: 32px;
+    font-weight: 700;
+  }
+
+  .buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .yes {
+    background: #ff6b9d;
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 16px rgba(255,107,157,0.35);
+  }
+
+  .yes:hover { transform: scale(1.04); }
+  .yes:active { transform: scale(0.97); }
+
+  .no {
+    background: none;
+    border: 2px solid #eee;
+    color: #ccc;
+    padding: 14px;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 900;
+    cursor: pointer;
+    position: fixed;
+    transition: opacity 0.2s;
+  }
+
+  .hidden { display: none; }
+
+  .confetti-piece {
+    position: fixed;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: fall linear forwards;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(105vh) rotate(500deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <span class="emoji" id="emoji">🥺</span>
+  <h1 id="title">I'm sorry.</h1>
+  <p id="msg">I know what i did was wrong and i promise ill never lie to u ever again. I promise ill make it up im so sorry baby please forgive me 💕</p>
+  <div class="buttons" id="btns">
+    <button class="yes" onclick="forgiven()">I forgive you 💖</button>
+    <button class="no" id="noBtn" onclick="runaway()">Not yet 🙅‍♀️</button>
+  </div>
+</div>
+
+<script>
+  placeNo();
+
+  function placeNo() {
+    const btn = document.getElementById('noBtn');
+    btn.style.left = (20 + Math.random() * (window.innerWidth - 160)) + 'px';
+    btn.style.top  = (20 + Math.random() * (window.innerHeight - 60)) + 'px';
+  }
+
+  function runaway() {
+    placeNo();
+  }
+
+  function forgiven() {
+    document.getElementById('emoji').textContent = '🥰';
+    document.getElementById('title').textContent = 'THANKYOU SO MUCH SAYANGGGGG 💗';
+    document.getElementById('msg').textContent = ' i janji i bakal do better and ga ulangin I LOVE U SO MUCH BABY MWAHHHHHHH🌹';
+    document.getElementById('btns').classList.add('hidden');
+    document.getElementById('noBtn').classList.add('hidden');
+    launchConfetti();
+  }
+
+  function launchConfetti() {
+    const colors = ['#ff6b9d','#ffc2d9','#c9a0dc','#ffb347','#a0d4ff'];
+    for (let i = 0; i < 80; i++) {
+      setTimeout(() => {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.background = colors[Math.floor(Math.random() * colors.length)];
+        el.style.animationDuration = (1.5 + Math.random() * 2) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3500);
+      }, i * 30);
+    }
+  }
+</script>
+</body>
+</html>
